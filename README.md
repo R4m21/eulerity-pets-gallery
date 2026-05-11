@@ -1,73 +1,96 @@
-# React + TypeScript + Vite
+# 🐾 PetGallery
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React + TypeScript application built as part of the Eulerity frontend engineering assessment. It fetches pet data from an external API and presents it in an interactive gallery with search, sorting, selection, pagination, and download features.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- Responsive grid layout (mobile → desktop)
+- Real-time search by name or description
+- Sorting options (A–Z, Z–A, Newest, Oldest)
+- Multi-select pets with persistent state
+- Batch download selected images
+- Pagination (8 items per page)
+- Dynamic pet detail page (`/pets/:id`)
+- Loading, error, and empty states handling
+- Global state management using React Context
+- Custom hook for API data fetching (`usePets`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠 Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React 19
+- TypeScript
+- Vite
+- styled-components
+- react-router-dom v7
+- Context API
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🌐 API
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Pet data is fetched from:
+
+https://eulerity-hackathon.appspot.com/pets
+
+---
+
+## 📁 Project Structure
+
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+src/
+├── components/
+├── pages/
+├── hooks/
+├── context/
+├── types/
+├── styles/
+├── utils/
+├── App.tsx
+└── main.tsx
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+````
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 🚀 Getting Started
+
+### Install dependencies
+```bash
+npm install
+````
+
+### Run development server
+
+```bash
+npm run dev
 ```
+
+### Build for production
+
+```bash
+npm run build
+```
+
+---
+
+## 📌 Notes
+
+* Initially mock JSON data was used during development, later replaced with live API integration.
+* Focus was on clean UI, reusable components, and scalable architecture.
+
+---
+
+## 👨‍💻 Author
+
+Built by **Maniram** as part of the Eulerity frontend engineering assessment.
+
+---
+
+## 📄 License
+
+This project is for assessment/demo purposes.
